@@ -1,0 +1,17 @@
+# Dependencies & builds
+node_modules/
+dist/
+build/
+.vite/
+
+# Local captures & temp outputs
+/tmp/
+*.log
+.DS_Store
+Thumbs.db
+
+# Environment & editor state
+.env
+.env.local
+.vscode/
+.idea/

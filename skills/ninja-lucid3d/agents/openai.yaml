@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ninja Lucid3D"
+  short_description: "Build photorealistic, crystal-clear interactive 3D WebGL2 explainers & cutaways for any physical system"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"

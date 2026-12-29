@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "ninja-lucid3d",
+  "owner": {
+    "name": "NinJaSir",
+    "url": "https://github.com/NinJaSir/ninja-lucid3d"
+  },
+  "metadata": {
+    "description": "Photorealistic, inquiry-driven WebGL2 / Three.js 3D cutaway and principle explainer skill for coding agents (Claude Code, OpenAI Codex, Google Antigravity, Cursor).",
+    "version": "4.4.0"
+  },
+  "plugins": [
+    {
+      "name": "ninja-lucid3d",
+      "description": "Create cinema-grade interactive 3D cutaways, exploded views, and visual principle explainers in native 360-degree physical worlds with verified physics, PBR/HDR optics, and automated WebGL2 critique.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ninja-lucid3d"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+:root {
+  color-scheme: dark;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root,
+.cinema-shell,
+.cinema-viewport {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b1220;
+  color: #f3f6fb;
+}
+
+.cinema-banner {
+  position: fixed;
+  top: 20px;
+  left: 24px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(11, 18, 32, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+
+.cinema-kicker {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #f0c26b;
+  margin-bottom: 4px;
+}
+
+.cinema-banner h1 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.cinema-banner p {
+  font-size: 13px;
+  color: rgba(243, 246, 251, 0.78);
+}

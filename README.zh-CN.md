@@ -12,13 +12,22 @@
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Release-v4.4.0-7c3aed?style=flat-square" alt="Release v4.4.0" />
+  <a href="https://github.com/NinJaSir/ninja-lucid3d/releases/latest"><img src="https://img.shields.io/github/v/release/NinJaSir/ninja-lucid3d?style=flat-square&color=7c3aed" alt="Latest Release" /></a>
+  <a href="https://github.com/NinJaSir/ninja-lucid3d/stargazers"><img src="https://img.shields.io/github/stars/NinJaSir/ninja-lucid3d?style=flat-square&color=eab308" alt="GitHub Stars" /></a>
   <img src="https://img.shields.io/badge/License-MIT-10b981?style=flat-square" alt="MIT License" />
   <img src="https://img.shields.io/badge/3D_%E5%BC%95%E6%93%8E-Three.js_WebGL2_%2B_Blender_5.3-0ea5e9?style=flat-square&logo=threedotjs&logoColor=white" alt="Three.js + Blender" />
   <img src="https://img.shields.io/badge/%E5%AE%9E%E6%B5%8B%E5%B8%A7%E7%8E%87-59.9_FPS_%C2%B7_Median_%E2%89%A4_20ms-f59e0b?style=flat-square" alt="59.9 FPS" />
   <img src="https://img.shields.io/badge/%E9%80%82%E9%85%8D%E5%B9%B3%E5%8F%B0-Claude_Code_%7C_Codex_%7C_Antigravity_%7C_Cursor-ec4899?style=flat-square" alt="Multi-Agent Support" />
-  <img src="https://img.shields.io/badge/%E5%BC%80%E6%94%BE%E6%A0%87%E5%87%86-Agent_Skills_Spec-14b8a6?style=flat-square" alt="Agent Skills Standard" />
   <img src="https://img.shields.io/badge/%E5%AE%9E%E6%B5%8B%E6%A1%88%E4%BE%8B-15_%E5%A4%A7%E5%AD%A6%E7%A7%91%E6%96%B9%E5%90%91-6366f1?style=flat-square" alt="15 Scientific Disciplines" />
+</p>
+
+<p>
+  <a href="#快速安装">快速安装</a> &nbsp;·&nbsp;
+  <a href="#什么时候留在纯-threejs什么时候才必须升-blender">Three.js vs Blender</a> &nbsp;·&nbsp;
+  <a href="#完整-8-参数控制表">8 参数控制</a> &nbsp;·&nbsp;
+  <a href="#十五大不同学科方向实测案例总览prompt--实测结果--实拍画面">15 学科实测案例</a> &nbsp;·&nbsp;
+  <a href="#五阶段制作与防作弊自动化验收流水线">验收门禁</a> &nbsp;·&nbsp;
+  <a href="#仓库目录结构">仓库结构</a>
 </p>
 
 <br />
@@ -114,6 +123,7 @@ cp -R skills/ninja-lucid3d /你的项目路径/.agents/skills/ninja-lucid3d
 # 全局安装（Antigravity / Codex / DeepSeek Harness）
 cp -R skills/ninja-lucid3d ~/.gemini/config/skills/ninja-lucid3d
 cp -R skills/ninja-lucid3d ~/.codex/skills/ninja-lucid3d
+cp -R skills/ninja-lucid3d ~/.dsh/skills/ninja-lucid3d
 ```
 
 *（可选）* 在空目录从零开始时，可直接复制内置的 Vite + React + Three.js 启动模板（内置零 404 SVG 图标）：
@@ -161,6 +171,13 @@ cd my-exhibit && npm install && npm run dev
 # 4. 全自动一条龙交付（零停顿）
 用 ninja-lucid3d 讲清楚四冲程汽车发动机怎么把汽油烧成车轮的动力，mode=auto
 ```
+
+### 原型先行多轮共创体验（`mode=interactive`）
+
+1. **第 1 轮（你只发一句话）**：`用 ninja-lucid3d 讲一下飞机机翼为什么能把几百吨的客机托上天`
+   - Agent 静默解析全部 8 参数、**0 次技术拷问**先交付 60 FPS 可交互核心原型，再在 Gate ② 给出 **2–3 条大白话专业深化支线**（如大迎角失速、起降增升襟翼、翼尖涡流）。
+2. **第 2 轮（你用大白话选支线）**：`把失速和起降襟翼加上，让我亲眼对比收/放襟翼的升力变化`
+   - Agent 在原模型上增量补齐弯曲富勒襟翼、失速分离回流与守恒单测，重跑 WebGL2 真实输入验收并保持 59.9 FPS。
 
 ---
 
@@ -413,6 +430,38 @@ cd my-exhibit && npm install && npm run dev
      --max-median 20.0 --max-p95 33.4 --fail-on-jank
    ```
 5. **阶段 5 — 证据交付与卡口 ② 深化**：附实拍图、真实输入通过率、实测中位/P95 FPS、简化披露与 2–3 条大白话专业深化支线。
+
+---
+
+## 仓库目录结构
+
+```text
+ninja-lucid3d/
+├── .claude-plugin/marketplace.json             # Claude Code 插件市场清单（v4.4.0）
+├── skills/ninja-lucid3d/                       # 跨平台 Agent Skill 包
+│   ├── SKILL.md                                # 核心规范与 8 参数契约（v4.4.0）
+│   ├── agents/openai.yaml                      # OpenAI Codex 展示元数据
+│   ├── assets/icon.svg                         # 矢量图标
+│   ├── references/                             # 按需加载的 8 份深度工程手册
+│   ├── scripts/
+│   │   ├── validate_exhibit.py                 # 静态审计 + GLB Draco 压缩头与 PMREM sigma 检查
+│   │   └── capture_cinema.mjs                  # WebGL2 实拍、真 60 FPS 双门槛与 HUD/交互门禁
+│   └── templates/
+│       ├── exhibit-contract.ts                 # 通用 TypeScript 契约模板
+│       └── standalone-vite-app/                # 零配置 Vite + React + Three.js 启动脚手架
+├── docs/
+│   ├── showcase/                               # 15 学科实拍图 + 4 支 WebGL2 动图
+│   ├── ARCHITECTURE.md                         # 系统架构说明
+│   └── PLATFORM-INSTALL.md                     # 多平台安装与验收环境配置
+└── examples/                                   # 跨学科蓝图范例
+```
+
+---
+
+## 蓝图示例与参与贡献
+
+- 更多跨学科原理蓝图见 [examples/README.md](./examples/README.md)，整体架构见 [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)。
+- 欢迎提交新学科案例蓝图、改进校验规则或补充平台适配——详见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
 
 ---
 

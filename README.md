@@ -12,13 +12,22 @@
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Release-v4.4.0-7c3aed?style=flat-square" alt="Release v4.4.0" />
+  <a href="https://github.com/NinJaSir/ninja-lucid3d/releases/latest"><img src="https://img.shields.io/github/v/release/NinJaSir/ninja-lucid3d?style=flat-square&color=7c3aed" alt="Latest Release" /></a>
+  <a href="https://github.com/NinJaSir/ninja-lucid3d/stargazers"><img src="https://img.shields.io/github/stars/NinJaSir/ninja-lucid3d?style=flat-square&color=eab308" alt="GitHub Stars" /></a>
   <img src="https://img.shields.io/badge/License-MIT-10b981?style=flat-square" alt="MIT License" />
   <img src="https://img.shields.io/badge/Engine-Three.js_WebGL2_%2B_Blender_5.3-0ea5e9?style=flat-square&logo=threedotjs&logoColor=white" alt="Three.js + Blender" />
   <img src="https://img.shields.io/badge/Verified-59.9_FPS_%C2%B7_Median_%E2%89%A4_20ms-f59e0b?style=flat-square" alt="59.9 FPS" />
   <img src="https://img.shields.io/badge/Agents-Claude_Code_%7C_Codex_%7C_Antigravity_%7C_Cursor-ec4899?style=flat-square" alt="Multi-Agent Support" />
-  <img src="https://img.shields.io/badge/Standard-Agent_Skills_Spec-14b8a6?style=flat-square" alt="Agent Skills Standard" />
   <img src="https://img.shields.io/badge/Showcase-15_Scientific_Disciplines-6366f1?style=flat-square" alt="15 Scientific Disciplines" />
+</p>
+
+<p>
+  <a href="#quick-start">Quick Start</a> &nbsp;·&nbsp;
+  <a href="#when-pure-threejs-vs-when-blender-hybrid">Three.js vs Blender</a> &nbsp;·&nbsp;
+  <a href="#all-8-input-parameters-keyvalue-or-natural-language">8 Parameters</a> &nbsp;·&nbsp;
+  <a href="#15-discipline-verified-showcase-prompt--measured-result--real-render">15-Discipline Showcase</a> &nbsp;·&nbsp;
+  <a href="#5-stage-production-workflow--anti-reward-hacking-gates">Verification Gates</a> &nbsp;·&nbsp;
+  <a href="./examples/README.md">Blueprints</a>
 </p>
 
 <br />
@@ -85,7 +94,7 @@ Most 3D diagram skills stack plastic primitives inside an empty white box — or
 
 ## Quick Start
 
-### 1. Install the Skill
+### Install the Skill
 
 #### Option A — Universal Agent Skills CLI (Recommended)
 Works with **Claude Code**, **OpenAI Codex**, **Google Antigravity**, and **Cursor**:
@@ -116,6 +125,7 @@ cp -R skills/ninja-lucid3d /path/to/your-project/.agents/skills/ninja-lucid3d
 # Global Antigravity / Codex / DeepSeek Harness
 cp -R skills/ninja-lucid3d ~/.gemini/config/skills/ninja-lucid3d
 cp -R skills/ninja-lucid3d ~/.codex/skills/ninja-lucid3d
+cp -R skills/ninja-lucid3d ~/.dsh/skills/ninja-lucid3d
 ```
 
 *(Optional)* Starting in an empty folder? Copy the zero-config Vite + React + Three.js starter first (includes zero-404 inline SVG favicon):
@@ -164,11 +174,20 @@ Use ninja-lucid3d to explain how a commercial airliner wing generates lift, stal
 Use ninja-lucid3d to explain how a 4-stroke automotive engine turns gasoline combustion into wheel power, mode=auto.
 ```
 
+### How Prototype-First Co-Creation Works (`mode=interactive`)
+
+1. **Turn 1 — You send 1 plain sentence**: *"Use ninja-lucid3d to explain how an airliner wing lifts 300 tons into the sky."*
+   - Agent silently resolves all 8 parameters, asks **0 technical questions**, delivers a verified 60 fps interactive core, and proposes **2–3 plain-language specialist deepening branches (Gate ②)** (e.g., high-angle stall separation, takeoff/landing high-lift flaps, wingtip vortices).
+2. **Turn 2 — You pick in plain words**: *"Add stall separation and landing flaps so I can compare retracted vs deployed lift."*
+   - Agent upgrades the exact live prototype with curved Fowler flaps, stall eddies, and updated invariant unit tests, then re-verifies at 59.9 FPS.
+
 ---
 
 ## 15-Discipline Verified Showcase (Prompt → Measured Result → Real Render)
 
 Every showcase below was generated directly by `ninja-lucid3d` from a single natural-language prompt and verified live in headless Chrome WebGL2 (`0` console errors, `0` page errors, **59.9 FPS** active-drag fluency).
+
+> **Native Bilingual Output (`lang=auto`)**: The showcase renders below were captured from Chinese prompts; send an English prompt (or pass `lang=en`) and every 3D label, HUD control, causal step, and evidence drawer renders natively in English.
 
 ---
 
@@ -448,6 +467,13 @@ ninja-lucid3d/
 │   └── PLATFORM-INSTALL.md
 └── examples/                                   # Worked cross-domain blueprints
 ```
+
+---
+
+## Worked Blueprints & Contributing
+
+- Explore cross-domain mechanism blueprints in [examples/README.md](./examples/README.md) and system architecture in [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md).
+- Contributions, new discipline blueprints, and verification improvements are welcome — see [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ---
 

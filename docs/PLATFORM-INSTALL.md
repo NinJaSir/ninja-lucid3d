@@ -75,7 +75,18 @@ cp -R skills/ninja-lucid3d ~/.gemini/config/skills/ninja-lucid3d
 
 ---
 
-## 5. Starting From an Empty Directory
+## 5. DeepSeek Harness (`dsh`)
+
+Install into the local `dsh` skills directory:
+
+```bash
+mkdir -p ~/.dsh/skills
+cp -R skills/ninja-lucid3d ~/.dsh/skills/ninja-lucid3d
+```
+
+---
+
+## 6. Starting From an Empty Directory
 
 If you do not already have a Vite + React + Three.js app, scaffold one from the
 bundled starter template:
@@ -89,21 +100,26 @@ npm run dev
 
 ---
 
-## 6. Automated WebGL2 Verification Prerequisites
+## 7. Automated WebGL2 Verification Prerequisites
 
 To run the bundled verification scripts (`validate_exhibit.py` and
 `capture_cinema.mjs`):
 
 - **Python 3.9+** (standard library only, zero pip packages required):
   ```bash
-  python3 skills/ninja-lucid3d/scripts/validate_exhibit.py src/exhibit --prefix mySlug
+  # Run built-in adversarial self-tests
+  python3 skills/ninja-lucid3d/scripts/validate_exhibit.py --self-test
+
+  # Validate an exhibit directory (add --evidence no if built with evidence=no)
+  python3 skills/ninja-lucid3d/scripts/validate_exhibit.py src/exhibit
   ```
 - **Node.js 18+ and Playwright** (for headless Chrome WebGL2 captures):
   ```bash
   npm install -D playwright
   node skills/ninja-lucid3d/scripts/capture_cinema.mjs \
     --url http://127.0.0.1:5173/ \
-    --out /tmp/exhibit-shots
+    --out /tmp/exhibit-shots \
+    --max-median 20.0 --max-p95 33.4 --fail-on-jank
   ```
   `capture_cinema.mjs` tries system Google Chrome (`channel: 'chrome'`) first
   for hardware-accelerated WebGL2, and automatically falls back to Playwright's

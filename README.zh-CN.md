@@ -67,18 +67,26 @@
 
 传统 3D 原理图 Skill 往往只在白底画布上堆叠塑料几何块，或者为了显得“专业”硬塞一堆没依据的伪常数、杂乱卡片和无意义噱头。
 
-**Ninja Lucid3D v4.4** 围绕一条核心工程铁律打造：
+**Ninja Lucid3D v4.5.0** 围绕一条核心工程铁律打造：
 
 > **把一个完整科学机制以真 60 FPS 放进真实 360° 世界——默认优先零依赖纯 Three.js，仅在突破几何天花板时自动启用 Blender Draco 精模，绝不降级工程真实度，也不堆砌杂乱 UI 与伪常数。**
 
-| 对比维度 | 传统 3D 原理图 Skill | **Ninja Lucid3D v4.4** |
+| 对比维度 | 传统 3D 原理图 Skill | **Ninja Lucid3D v4.5.0** |
 |---|---|---|
 | **工程精度与受众解耦** | 大白话提问就产出粗糙简笔画 | **结构真实度永远默认专家级**（真缝翼、真收容槽、真骨骼关节与解剖分层）；`audience` 仅控制文案通俗度与公式暴露深度 |
 | **技术栈边界（`stack=auto`）** | 只能手写粗糙几何块，或盲目滥用重型资产 | **纯 Three.js 优先（~75–80% 默认）**：规则/参数化题材保持零依赖纯 Three.js；**仅命中 3 大几何硬天花板**（自由曲面解剖、铸件布尔剖切腔体、雕塑级多层地貌）且本机装有 Blender 时，才自动升级 **Blender 5.3 `< 1 MiB` Draco 可动 GLB + Three.js 实时物理** |
 | **专业补齐与科学诚实** | 容易照搬浅层表达或编造常数 | **证据分级机制锚点编译器**（`术语 → 物理含义 → 3D/因果后果 → 验证方式`），全部数值严格分级为 **`verified / derived / illustrative / unknown`** |
 | **共创节奏与留白排版** | 开工前拿术语拷问用户，或首屏塞满杂乱卡片 | **原型先行共创 + 首屏 `≥ 62%` 留白**：开工前 0 次技术拷问，首屏最多 3 个克制功能区，高阶图表/挑战/原理抽屉默认收起按需展开 |
 | **物理驱动交互与拟音** | 被动点“下一步”或到处强塞假音效 | **能力矩阵声明（`required / optional / not-applicable`）**：强制 `setPointerCapture`/`pointercancel` 拖拽防卡死、单流追踪、仅在物理可听题材启用默认静音 Web Audio |
+| **表面与空间层次** | 单一纯色 | 按介质调整粗糙度与微法线，按交界几何计算 AO，按尺度与散射条件启用距离雾。交互默认关闭景深，持续超预算时自适应降级。缺少表面变化通道会触发静态提醒。 |
 | **防敷衍双门禁验收** | 只看代码或放行 30 FPS 擦线作品 | **静态深度审计（`validate_exhibit.py`：去注释/字符串、GLB Draco 压缩头与 PMREM `sigma ≤ 0.04` 检查）** + **Chrome WebGL2 真 60 FPS 双门槛（`median ≤ 20 ms` + `P95 ≤ 33.4 ms`）、曝光与 HUD 遮挡率体检及真实交互断言（`capture_cinema.mjs`）** |
+
+**体验原有启动示例**　暂停旋转后，在同一角度切换「纯色塑料」与「Lucid3D PBR」，再固定光照调整粗糙度。
+
+```sh
+cd skills/ninja-lucid3d/templates/standalone-vite-app
+npm install && npm run dev -- --strictPort  # http://127.0.0.1:5173/
+```
 
 ---
 
@@ -437,9 +445,9 @@ cd my-exhibit && npm install && npm run dev
 
 ```text
 ninja-lucid3d/
-├── .claude-plugin/marketplace.json             # Claude Code 插件市场清单（v4.4.0）
+├── .claude-plugin/marketplace.json             # Claude Code 插件市场清单（v4.5.0）
 ├── skills/ninja-lucid3d/                       # 跨平台 Agent Skill 包
-│   ├── SKILL.md                                # 核心规范与 8 参数契约（v4.4.0）
+│   ├── SKILL.md                                # 核心规范与 8 参数契约（v4.5.0）
 │   ├── agents/openai.yaml                      # OpenAI Codex 展示元数据
 │   ├── assets/icon.svg                         # 矢量图标
 │   ├── references/                             # 按需加载的 8 份深度工程手册

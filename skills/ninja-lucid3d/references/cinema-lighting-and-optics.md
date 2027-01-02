@@ -1,4 +1,4 @@
-# Cinema Lighting, HDR Probes & WebGL2 Optics Pipeline (v4.4.0)
+# Cinema Lighting, HDR Probes & WebGL2 Optics Pipeline (v4.5.0)
 
 Universal real-time lighting and post-processing guidelines calibrated for crisp
 material separation, restrained highlight control, and true **60 fps (`median ≤
@@ -25,17 +25,15 @@ submerged environment):
 
 ## 2. True Shadow & Grounding Discipline
 
-- **Solid occluders MUST cast real shadows**: Never exempt structural roofs,
-  walls, or solid outer shells from `castShadow = true` to fake interior light;
-  cut authentic openings or place physically motivated interior lighting.
+- **Opaque occluders must cast shadows**. Use `castShadow = true` and admit
+  light through actual openings or physically motivated sources.
 - Use `2048×2048` `PCFSoftShadowMap` by default (dropping to `1024×1024` or
   throttled shadow updates if needed to lock `median ≤ 20 ms`, and escalating to
   `4096×4096` only when frame budget comfortably holds `P95 ≤ 25 ms`). Tighten
   the shadow camera frustum tightly around the focal assembly, and tune
   `normalBias` (~`0.012`) and `bias` (~`-0.0003`) to prevent shadow acne and
   peter-panning.
-- Ground heavy stationary structures with subtle contact AO halos where they
-  meet floors, terrain, or supports so objects never appear to hover.
+- Apply subtle contact AO wherever adjacent surfaces block indirect light.
 - Match runtime `scene.environment` and ACES exposure uniformly across both
   procedural Three.js geometry and mounted Blender GLB meshes.
 
@@ -88,3 +86,35 @@ Avoid heavy multi-pass post-processing stacks that silently drop playback to
     atmospheric depth** — whether the authentic world is a dark interior,
     orbital vacuum, or a bright sunlit outdoor scene. Never let the primary
     subject blend at equal brightness and hue into a flat background surface.
+
+## 6. Scale-Aware Atmospheric Depth & Fog Discipline
+
+Use restrained `FogExp2` only for macroscopic paths through a scattering medium.
+Choose density in inverse scene units from the intended far-distance transmission
+(`T = exp(-(density × distance)²)`). Keep the teaching region near full contrast.
+Check near, middle and distant layers at both zoom limits. Large distances in
+vacuum do not justify fog. Leave microscopic, tabletop and close section views
+clear by default. Model local absorption separately when it is the mechanism.
+
+### Depth of Field (DoF) Guardrail
+
+Disable depth-of-field blur by default during interaction. Keep labels,
+separated layers and simultaneous comparisons sharp and save the extra passes.
+Reserve optional focus effects for deliberate non-interactive shots.
+
+## 7. Runtime Adaptive Quality Ladder
+
+Use visible, active frame intervals measured on the running device. Ignore
+startup and reset the window on visibility changes. For example, after two
+consecutive 60-frame windows above 20 ms median **or** 33.4 ms P95, take
+one available step, then measure again after settling.
+
+1. Reduce the effective DPR cap incrementally, e.g. 2 → 1.5 → 1. Keep CSS size
+   and input coordinates stable and resize dependent targets together.
+2. Disable optional bloom while retaining meaningful emission and exposure.
+3. Reduce shadow resolution one step, e.g. 2048 → 1024. Release stale targets.
+
+Skip absent effects. Restore one level at a time in reverse after sustained
+headroom, e.g. eight windows below 18 ms median and 25 ms P95. Use a cooldown
+to avoid oscillation. Never change simulation time, core geometry, scientific
+visibility, controls or labels. Report persistent overruns even at the floor.

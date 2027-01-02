@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-ninja-lucid3d Exhibit Validator (v4.4.0 Empirical Gate Edition)
+ninja-lucid3d Exhibit Validator (v4.5.0 Empirical Gate Edition)
 Validates modular architecture, non-empty implementations, comment- and
 string-stripped executable checks, unique verified source URLs/quotes,
-GLB binary Draco compression & triangle/size budgets, PMREM sigma hygiene,
+GLB binary Draco compression & triangle/size budgets, surface variation, PMREM sigma hygiene,
 and genuine interactivity & GLB hybrid diagnostic signals.
 
 Includes `--self-test` adversarial regression checks against empty modules,
@@ -67,6 +67,39 @@ def strip_comments_and_strings(src: str) -> str:
         r"""'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`|/\*[\s\S]*?\*/|//[^\n]*"""
     )
     return pattern.sub(" ", src)
+
+
+def lacks_surface_variation(code: str) -> bool:
+    """Conservative module-level hint. Input excludes comments and strings."""
+    if re.search(r"\bnew\s+(?:\w+\.)*(?:CanvasTexture|DataTexture|ShaderMaterial)\s*\(", code):
+        return False
+    # Match map properties, including shorthand, without counting Array.map(...).
+    if re.search(r"[,{.]\s*(?:roughnessMap|normalMap|bumpMap|aoMap|map)\s*"
+                 r"(?=[:,}=])(?![:=]\s*(?:null|undefined)\b)", code):
+        return False
+    constructors = re.finditer(
+        r"(?:(\w+)\s*=\s*)?\bnew\s+(?:\w+\.)*Mesh(Standard|Physical)Material\s*\(", code
+    )
+    for match in constructors:
+        name, kind = match.groups()
+        if kind == "Standard":
+            return True
+        # Scope transmission to this instance so a transparent surface cannot mask an opaque one.
+        depth = 1
+        end = match.end()
+        while depth and end < len(code):
+            depth += (code[end] == "(") - (code[end] == ")")
+            end += 1
+        options = code[match.end():end]
+        transmission = r"\s*(?!(?:0+\.?0*|\.0+|null|undefined)\s*(?:[,};)]|$))[\w.]"
+        if re.search(r"\btransmission\s*:" + transmission, options):
+            continue
+        if re.search(r"[{,]\s*transmission\s*[,}]", options):
+            continue
+        if name and re.search(rf"\b{re.escape(name)}\.transmission\s*=" + transmission, code):
+            continue
+        return True
+    return False
 
 
 def inspect_glb(glb_path: pathlib.Path) -> dict[str, int | bool | str]:
@@ -325,9 +358,15 @@ def check_exhibit(exhibit_dir: pathlib.Path, evidence_ui: str = "auto") -> tuple
         warnings.append("Direct 3D Raycaster detected without setPointerCapture + pointercancel recovery guard.")
 
     # 7. GLB Asset Binary Header, Draco Compression & Triangle Budget Audit
-    for glb_path in sorted(exhibit_dir.rglob("*.glb")):
-        if not glb_path.is_file():
-            continue
+    glb_files = sorted(p for p in exhibit_dir.rglob("*.glb") if p.is_file())
+    if (mat_name and not glb_files and not re.search(r"\.glb\b", combined_raw, re.I)
+            and lacks_surface_variation(mat_exec)):
+        warnings.append(
+            f"{mat_name}: Anti-Flat-Plastic — no surface variation detected in standard/physical "
+            "materials. Check roughness, micro-normals and contact AO at the intended scale. "
+            "Optical transmission, emission and field markers may be intentionally uniform."
+        )
+    for glb_path in glb_files:
         info = inspect_glb(glb_path)
         size_kb = round(int(info["bytes"]) / 1024)
         if not info["valid"]:
@@ -420,7 +459,7 @@ def run_self_test() -> int:
         assert any("ACESFilmicToneMapping" in err for err in e4), f"Case 4 must reject string-stuffed tone mapping: {e4}"
         assert not s4["direct3d_raycast"] and not s4["webaudio_foley"], f"Case 4 string stuffing must NOT trigger signals: {s4}"
 
-        # Case 5: v4.4.0 GLB Draco warning, >3MiB error, and PMREM sigma > 0.04 warning
+        # Case 5: GLB Draco warning, >3MiB error, and PMREM sigma > 0.04 warning
         (root / "fakeSpecs.ts").write_text(
             "export const STEPS = [{id:'s1'},{id:'s2'},{id:'s3'},{id:'s4'}];\n"
             "export const CAMS = [{pos:[0,0,1],target:[0,0,0]},{pos:[1,0,1],target:[0,0,0]},{pos:[2,0,1],target:[0,0,0]},{pos:[3,0,1],target:[0,0,0]},{pos:[4,0,1],target:[0,0,0]}];\n"
@@ -450,7 +489,38 @@ def run_self_test() -> int:
         assert any("exceeds 3 MiB" in err for err in e5b), f"Case 5b must reject >3MiB GLB: {e5b}"
         assert not any("draco_ok.glb" in w for w in w5b), f"Case 5b Draco GLB should not warn: {w5b}"
 
-    print("SELF_TEST_PASSED: All v4.4.0 anti-reward-hacking, GLB Draco & PMREM checks caught cleanly.")
+        # Case 6: flat surfaces are advisory. Neither comments nor Array.map count.
+        (models_dir / "huge.glb").unlink()
+        flat = "const m = new THREE.MeshStandardMaterial({color: 0x778899}); m.dispose();"
+
+        def warns(source: str) -> bool:
+            (root / "fakeMaterials.ts").write_text(source, encoding="utf-8")
+            errors, warnings, _ = check_exhibit(root)
+            assert not errors, errors
+            return any("Anti-Flat-Plastic" in w for w in warnings)
+
+        assert not warns(flat)  # nested GLB asset
+        (models_dir / "draco_ok.glb").unlink()
+        assert warns(flat + " xs.map(f); const s = 'normalMap'; /* new DataTexture() */")
+        assert warns(flat + " m.map = null; // external.glb")
+        assert not warns(flat + " const path = '/remote/model.glb?url';")
+        optical = "const t = new MeshPhysicalMaterial({ transmission: 0.95, ior: 1.5 }); t.dispose();"
+        assert not warns(optical)
+        assert not warns("const t = new THREE.MeshPhysicalMaterial(); t.transmission = 1; t.dispose();")
+        assert warns(optical.replace("0.95", "0.0"))
+        assert warns(optical + flat)
+        assert warns("new THREE.MeshPhysicalMaterial({})\n" + optical)
+        assert not warns(optical.replace("transmission: 0.95", "transmission"))
+        assert not warns(optical.replace("transmission:", "color: new Color(0xffffff), transmission:"))
+        assert warns(flat + " const unused = 'new THREE.DataTexture()';")
+        assert not warns(flat + " m.normalMap = texture;")
+        for key in ("roughnessMap", "normalMap", "bumpMap", "aoMap", "map"):
+            assert not warns(flat.replace("color: 0x778899", key + ": texture")), key
+        for cls in ("CanvasTexture", "DataTexture", "ShaderMaterial"):
+            assert not warns(flat + f" new THREE.{cls}();"), cls
+        assert not warns("const m = new THREE.MeshBasicMaterial(); m.dispose();")
+
+    print("SELF_TEST_PASSED: v4.5.0 integrity, GLB Draco, PMREM and Anti-Flat-Plastic checks passed.")
     return 0
 
 
@@ -469,7 +539,7 @@ def main() -> int:
             evidence_ui = sys.argv[idx + 1].strip().lower()
     errors, warnings, signals = check_exhibit(exhibit_dir, evidence_ui=evidence_ui)
 
-    print(f"=== ninja-lucid3d validator v4.4.0: {exhibit_dir.name} ===")
+    print(f"=== ninja-lucid3d validator v4.5.0: {exhibit_dir.name} ===")
     sig_str = ", ".join(f"{k}={'yes' if v else 'no'}" for k, v in signals.items())
     print(f"  [INFO]  diagnostic signals (non-comment): {sig_str}")
     for w in warnings:

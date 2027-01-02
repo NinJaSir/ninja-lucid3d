@@ -7,7 +7,7 @@
   },
   "metadata": {
     "description": "Photorealistic, inquiry-driven WebGL2 / Three.js 3D cutaway and principle explainer skill for coding agents (Claude Code, OpenAI Codex, Google Antigravity, Cursor).",
-    "version": "4.4.0"
+    "version": "4.5.0"
   },
   "plugins": [
     {

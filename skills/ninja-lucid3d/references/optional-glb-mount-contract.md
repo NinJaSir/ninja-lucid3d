@@ -1,4 +1,4 @@
-# Blender-to-Three.js Articulated Hero GLB Hybrid Contract (v4.4.0)
+# Blender-to-Three.js Articulated Hero GLB Hybrid Contract (v4.5.0)
 
 **Default Rule: Prefer Pure Three.js whenever Three.js can build clean,
 unmistakable geometry.** Pure Three.js delivers zero external toolchain
@@ -49,7 +49,7 @@ Ceilings** below — or when the user explicitly passes `stack=hybrid`.
      in Blender glTF export whenever the raw GLB exceeds `300 KiB`** (or
      Meshopt), with compact WebP/KTX2 textures when embedded.
    - Keep flagship real-time heroes within **`≤ 80,000 triangles`** and target
-     **`≤ 1.0 MiB`** compressed (`validate_exhibit.py` v4.4 warns on any
+     **`≤ 1.0 MiB`** compressed (`validate_exhibit.py` v4.5.0 warns on any
      uncompressed `.glb > 800 KiB`, warns above `90,000 tris`, and rejects any
      `.glb > 3.0 MiB` as an error).
    - Bundle or serve local `DRACOLoader` WASM decoders (`public/draco/` or

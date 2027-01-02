@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * ninja-lucid3d v4.4.0 Multi-Angle WebGL2 Capture, True-60fps Budget,
+ * ninja-lucid3d v4.5.0 Multi-Angle WebGL2 Capture, True-60fps Budget,
  * Visual Hygiene (Overexposure + HUD Clear-Area + Label Overlap) & Real-Input Gate
  *
  * Anti-reward-hacking guarantees:

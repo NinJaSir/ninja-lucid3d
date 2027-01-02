@@ -2,6 +2,13 @@
 
 All notable public releases of `ninja-lucid3d` are documented here.
 
+## [v4.5.0] - 2027-01-02
+
+- Match surface variation and contact occlusion to optical properties and geometry.
+- Condition atmospheric depth on scale and scattering. Keep interactive DoF off by default and protect frame time with adaptive quality.
+- Add an advisory Anti-Flat-Plastic check and regression cases to the static validator.
+- Compare uniform plastic and textured PBR in the existing rotating starter, with controllable roughness, light and viewpoint.
+
 ## [v4.4.0] - 2026-12-30 (Initial Public Open-Source Release)
 
 ### Highlights

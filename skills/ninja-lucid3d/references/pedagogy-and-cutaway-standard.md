@@ -57,7 +57,7 @@ Eliminate first-screen cognitive overload while keeping full depth accessible:
 - **First-Screen Clear Canvas Budget (Editorial Breathing Room)**:
   - At `1600×900`, visible opaque/frosted HUD panels MUST leave **`≥ 62%`** of
     the viewport unobstructed (`hudCoveragePct ≤ 38%`) and keep the central
-    **`46% × 50%`** hero stage free of HUD cards (`capture_cinema.mjs` v4.4
+    **`46% × 50%`** hero stage free of HUD cards (`capture_cinema.mjs` v4.5.0
     audits this automatically).
   - Limit the first screen to **at most 3 primary HUD zones** (e.g., compact
     header/title + restrained causal card/controls + slim timeline/pause bar).

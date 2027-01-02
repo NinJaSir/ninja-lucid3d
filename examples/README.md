@@ -1,7 +1,7 @@
 # Worked Cross-Domain Blueprints
 
 Each blueprint below shows the Phase-0 First-Principles output produced by
-`ninja-lucid3d` v4.4 across four completely different scientific domains —
+`ninja-lucid3d` v4.5.0 across four completely different scientific domains —
 proving that the skill autonomously invents the authentic 360° physical world,
 material physics, and inquiry pedagogy with **zero rigid studio presets**.
 

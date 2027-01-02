@@ -10,11 +10,11 @@ description: >-
   compilation, prototype-first co-creation gates, physics-driven interactivity,
   and anti-reward-hacking WebGL2 verification (true-60fps dual-threshold gate,
   Draco GLB audit, overexposure & HUD clear-area hygiene).
-version: 4.4.0
+version: 4.5.0
 license: MIT
 ---
 
-# Ninja Lucid3D (v4.4.0)
+# Ninja Lucid3D (v4.5.0)
 
 Build **photorealistic, scientifically rigorous, hands-on interactive 3D
 explainers** for any physical system — turning a single everyday sentence into
@@ -72,7 +72,9 @@ default parameters**.
    - When direct 3D pointer manipulation is used, enforce complete pointer capture & recovery (`setPointerCapture`, `pointerup`, `pointercancel`, `lostpointercapture`, `blur`) and single-source-of-truth sync with accessible 2D controls.
 5. **Quiet 360° Native World, Exposure Control & Anti-Reward-Hacking Verification**:
    - Derive the subject's authentic 360° physical world with crisp figure-ground contrast, restrained highlight bloom, and `PMREMGenerator.fromScene` `sigma ≤ 0.04`.
-   - Verify BOTH static integrity (`validate_exhibit.py` v4.4 — comment/string-stripped checks, unique steps/URLs, GLB Draco/size/triangle binary header audit, PMREM sigma audit) AND live Chrome WebGL2 checks (`capture_cinema.mjs` v4.4 — `<canvas>` non-blank, **dual-threshold true-60fps gate `median ≤ 20 ms` + `P95 ≤ 33.4 ms`**, load-time audit, hard-clip exposure telemetry, HUD clear-area & label-overlap audit, and real Playwright user-input checks).
+   - Match PBR micro-variation to the medium and viewing scale. Use contact AO where nearby surfaces occlude indirect light. Reserve atmospheric depth for long paths through scattering media. Keep interactive DoF off by default.
+   - Use Adaptive Quality under sustained load. Reduce DPR, optional bloom and shadow resolution in order, preserving geometry, interaction and simulation.
+   - Verify BOTH static integrity (`validate_exhibit.py` v4.5.0 — advisory Anti-Flat-Plastic warning for uniform PBR, comment/string-stripped checks, unique steps/URLs, GLB Draco/size/triangle binary header audit, PMREM sigma audit) AND live Chrome WebGL2 checks (`capture_cinema.mjs` v4.5.0 — `<canvas>` non-blank, **dual-threshold true-60fps gate `median ≤ 20 ms` + `P95 ≤ 33.4 ms`**, load-time audit, hard-clip exposure telemetry, HUD clear-area & label-overlap audit, and real Playwright user-input checks).
 
 ---
 

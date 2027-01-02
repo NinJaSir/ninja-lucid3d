@@ -1,4 +1,4 @@
-# Ninja Lucid3D v4.4 Architecture
+# Ninja Lucid3D v4.5.0 Architecture
 
 Ninja Lucid3D is built on one core premise: **photorealism without clarity is a
 video game; clarity without structural fidelity is a textbook clip-art
@@ -37,7 +37,7 @@ skills/ninja-lucid3d/
 
 ---
 
-## 2. Five Architectural Pillars (v4.4)
+## 2. Five Architectural Pillars (v4.5.0)
 
 1. **8-Parameter Silent-Default Input Contract**: Only `topic` is required;
    `evidence=yes|no`, `audience`, `stack=auto|threejs|hybrid`, `mode`, `lang`,
@@ -62,17 +62,17 @@ skills/ninja-lucid3d/
    and `PMREMGenerator.fromScene` stays at `sigma ≤ 0.04`.
 5. **Anti-Reward-Hacking Stage 4 Verification**: Combines comment- and
    string-stripped static auditing + GLB Draco binary header + PMREM sigma
-   checks (`validate_exhibit.py` v4.4), strict TypeScript & pure-physics unit
+   checks (`validate_exhibit.py` v4.5.0), strict TypeScript & pure-physics unit
    tests, and headless Chrome WebGL2 `<canvas>` pixel checks, **dual-threshold
    true-60fps gate (`median ≤ 20 ms`, `P95 ≤ 33.4 ms`)**, load-time audit,
    exposure & HUD clear-area telemetry, and real Playwright user-input
-   assertions (`capture_cinema.mjs` v4.4).
+   assertions (`capture_cinema.mjs` v4.5.0).
 
 ---
 
 ## 3. Comparison vs Flat Cutaway Skills
 
-| Capability | Flat Diagram Skills | **Ninja Lucid3D v4.4** |
+| Capability | Flat Diagram Skills | **Ninja Lucid3D v4.5.0** |
 |---|---|---|
 | Environment | Blank backdrop / rigid studio room | Autonomous 360° native physical world derived from the phenomenon |
 | Engineering Fidelity | Downgraded primitives for plain prompts | Always specialist-grade topology & kinematics; optional Blender Draco GLB hybrid |

@@ -67,18 +67,26 @@
 
 Most 3D diagram skills stack plastic primitives inside an empty white box — or dump walls of unverified jargon and fake constants onto learners.
 
-**Ninja Lucid3D v4.4** is engineered around one non-negotiable rule:
+**Ninja Lucid3D v4.5.0** is engineered around one non-negotiable rule:
 
 > **Get one complete scientific mechanism 100% right at true 60 fps in an authentic 360° physical world — default to zero-dependency Pure Three.js, escalate to Blender Draco GLB only when geometry hits a real sculptural or CAD ceiling, and never clutter the screen or fabricate constants.**
 
-| Dimension | Generic 3D Diagram Skills | **Ninja Lucid3D v4.4** |
+| Dimension | Generic 3D Diagram Skills | **Ninja Lucid3D v4.5.0** |
 |---|---|---|
 | **Engineering Fidelity vs Audience** | Downgrades 3D geometry into toy blocks when asked in plain language | **Decoupled**: 3D anatomy, mechanical linkages & cutaways **always default to Specialist Engineering Grade**; `audience` controls ONLY copy simplicity & primary-screen equations |
 | **3D Stack (`stack=auto`)** | Hand-coded boxes only OR over-engineers Blender everywhere | **Three.js-First (~75–80% default)**: zero-dependency Pure Three.js by default; escalates to **Blender 5.3 Articulated Draco GLB (`≤ 1 MiB` target) + Three.js** ONLY when hitting 1 of 3 hard geometric ceilings (organic anatomy, boolean-cut cast/molded cavities, sculpted multi-strata relief) |
 | **Domain Rigor** | Fabricates constants to sound smart | **Evidence-Bound Mechanism Anchors** (`Term → Meaning → 3D/Causal Consequence → Test`) with strict **`verified / derived / illustrative / unknown`** classification |
 | **Co-Creation & Calm HUD** | Black-box one-shot or cramped wall-to-wall UI boxes | **Prototype-First Gates + `≥ 62%` Clear Viewport**: 0 technical questions pre-build, max 3 calm first-screen HUD zones, secondary labs & evidence collapsed by default |
 | **Interactivity & Sound** | Passive slide deck or forced beeps | **Physics-Driven Capability Matrix** (`required / optional / not-applicable`): safe `setPointerCapture`/`pointercancel` 3D dragging, solo-flow isolation, default-muted real Web Audio only when physically audible |
+| **Surface and depth** | Uniform shading | Medium-specific roughness and micro-normals, contact AO, scale-aware fog, interactive DoF off by default and adaptive quality. The validator flags missing surface channels with an advisory warning. |
 | **Verification** | "Looks fine in code" or 30 fps loopholes | **Anti-reward-hacking static validator** (`validate_exhibit.py`: GLB Draco binary header + PMREM `sigma ≤ 0.04` + comment/string stripping) + **Chrome WebGL2 true-60fps dual-threshold gate (`median ≤ 20 ms`, `P95 ≤ 33.4 ms`), exposure & HUD clear-area audit, and real-input Playwright gate** (`capture_cinema.mjs`) |
+
+**Try the starter** — Pause rotation, switch between uniform plastic and Lucid3D PBR at the same angle, then vary roughness under fixed light.
+
+```sh
+cd skills/ninja-lucid3d/templates/standalone-vite-app
+npm install && npm run dev -- --strictPort  # http://127.0.0.1:5173/
+```
 
 ---
 
@@ -441,9 +449,9 @@ Every showcase below was generated directly by `ninja-lucid3d` from a single nat
 
 ```text
 ninja-lucid3d/
-├── .claude-plugin/marketplace.json             # Claude Code Marketplace manifest (v4.4.0)
+├── .claude-plugin/marketplace.json             # Claude Code Marketplace manifest (v4.5.0)
 ├── skills/ninja-lucid3d/                       # Portable Agent Skill package
-│   ├── SKILL.md                                # Core skill instructions (v4.4.0 + 8-param contract)
+│   ├── SKILL.md                                # Core skill instructions (v4.5.0 + 8-param contract)
 │   ├── agents/openai.yaml                      # OpenAI Codex metadata
 │   ├── assets/icon.svg                         # Vector skill icon
 │   ├── references/                             # Progressive-disclosure engineering manuals

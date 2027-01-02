@@ -5,60 +5,78 @@ surface physically credible, alias-free, and responsive at 60 fps.
 
 ## 1. Periodic Procedural Surface Maps
 
-- Generate **512×512** (general metals, dielectrics, organics, stone, wood) or
-  **1024×1024** (large ground planes, terrain, broad structural surfaces)
-  strictly **periodic tileable** canvas maps so UV wrap boundaries never seam.
+- Start with **512×512** periodic maps. Use **1024×1024** only when projected
+  coverage warrants it. Match values and derivatives across UV seams.
 - Pack **roughness in Green (`G`)** and **metalness in Blue (`B`)** where
   convenient to minimize GPU texture memory.
 - Set `anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy())` on
-  grazing-angle planes, brushed metals, and patterned substrates.
+  textures viewed at grazing angles when the frame budget allows.
 - Always expose a clean `dispose()` method freeing every procedural `CanvasTexture`,
   `DataTexture`, `RenderTarget`, and `Material`.
 
 ## 2. Anti-Moiré & Anti-Sparkle Laws (Mandatory)
 
-1. **NEVER use polar `Math.hypot(u - 0.5, v - 0.5)` on cylindrical or tiled UVs**:
-   - Polar radial formulas create 45° diagonal herringbone moiré on curved shells
-     and bullseye rings on flat surfaces. Use axial `sin(v * tau * freq)` for
-     turned machining grain, circumferential `sin(u * tau * freq)` for ribs or
-     fluting, and multi-octave periodic noise for isotropic grain.
-2. **Prevent White-Dot Specular Aliasing on Fine Fasteners & Micro-Edges**:
-   - Thin bevels, rivets, and sub-millimeter rims catching sharp HDR highlights
-     sparkle into aliased white pixels at 1600×900.
-   - Keep small hardware roughness satin (`0.42–0.52`), structural casings around
-     `0.34–0.44`, and soften narrow HDR environment light peaks so reflections
-     roll off smoothly.
-3. **UV Row Orientation**:
-   - HTML5 2D canvas rows run top-to-bottom (`v = 1 - (y + 0.5) / n`). Verify
-     directional gradients (thermal transitions, strata, wear bands) visually on
-     rendered frames.
+1. **Avoid radial patterns on wrapped UVs**. Polar distance from a tile
+   center can create diagonal seams or concentric rings. Use periodic noise
+   for isotropic variation and align directional detail with the local frame.
+2. **Prevent specular sparkle on fine edges**. Filter high-frequency normals
+   and soften narrow lighting peaks until highlights stay stable in motion.
+3. **UV row orientation**. Canvas rows run top-to-bottom. Verify directional
+   gradients and seams on the rendered surface.
 
 ## 3. Universal Physical Material Classes
 
-Derive PBR parameters from real optical behavior rather than flat toy colors:
+Choose optical properties from the actual medium at the observed scale.
+Use a conducting response for exposed conductors and a dielectric response
+for insulating interfaces. For transmissive paths, account for the incident
+and transmitted media, absorption and thickness. Separate surface reflection
+from scattering within the volume. Treat parameter ranges as illustrative
+unless measurements justify them.
 
-- **Conductors & Machined Alloys** (`metalness: 0.85–0.96`):
-  - Bare machined metals (`roughness: 0.22–0.34`), satin structural housings
-    (`0.36–0.44`), dark anodized or oxidized hardware (`0.44–0.54`). Avoid
-    chalky over-bright albedos (`> 0xd0d4da`) that blow out under ACES tone
-    mapping.
-- **Dielectrics, Glass & Thin-Film Interference** (`metalness: 0.0–0.15`):
-  - Clear optical glass / quartz / translucent casings: `MeshPhysicalMaterial`
-    with realistic `transmission` (`0.78–0.96`), physical `ior` (`1.33` water,
-    `1.46` silica, `1.52` crown glass), low roughness (`0.03–0.10`), and
-    `thickness`.
-  - Thin-film or micro-patterned optical surfaces: use physical `iridescence`,
-    `iridescenceIOR`, and `iridescenceThicknessRange` instead of fake flat neon.
-- **Organic, Biological & Hydrated Tissues** (`metalness: 0.0`):
-  - Satin to soft-matte base (`roughness: 0.35–0.65`) with subtle wet cuticle
-    or mucosal `clearcoat` (`0.15–0.35`), gentle color variation across tissue
-    layers, and restrained translucency where biologically authentic.
-- **Minerals, Geological Strata, Wood & Matte Composites** (`metalness: 0.0–0.12`):
-  - High roughness (`0.55–0.88`), multi-scale periodic bump/normal micro-grain,
-    and distinct albedo/grain separation between adjacent strata or composite
-    layers.
+- For a bare conductor, start near unit metalness. A roughness of 0.22–0.34
+  can produce a polished response. Broader highlights require higher roughness.
+- For a dielectric, start at zero metalness. Use `MeshPhysicalMaterial` for
+  transmission or a distinct clear layer. Preserve a narrow specular lobe
+  (e.g. roughness 0.03–0.10) when the interface is optically smooth.
+- For hydrated media, a softer base (0.35–0.65 roughness) and a restrained
+  reflective layer can coexist. Verify this against the hydration state.
+- For rough, diffuse composites, try 0.55–0.88 roughness. Resolve material
+  transitions separately from normal perturbations within each region.
 
-## 4. Universal Custom GLSL Shader Patterns
+## 4. Surface Micro-Variation & Roughness Breakup
+
+A single roughness value gives every point the same distribution of reflection
+angles. Vary roughness over several spatial frequencies to change highlight
+width, add subtle micro-normals to redirect reflections, and modulate albedo
+gently only where composition varies. Check the result under moving light.
+A useful **illustrative** starting range is 5–15% relative roughness variation
+around the local mean. Calibrate against evidence, projected size and the
+medium. Filter subpixel detail with mipmaps and keep the silhouette stable.
+
+| Physical class | What should vary | Restraint |
+|---|---|---|
+| Conductors and engineered surfaces | Correlate micro-normal direction and roughness with surface formation. Distinguish a coating from its substrate. | Use anisotropy only for oriented structure. Keep the bulk optical response consistent. |
+| Dielectrics and optical media | Use low-amplitude relief on diffuse interfaces. For clear media prioritize transmission, refraction, IOR and path thickness. | Preserve optical smoothness and visibility through layers. |
+| Biological and organic media | Relate soft albedo transitions, relief and specular response to organization and hydration. | Preserve continuous boundaries and underlying structure. |
+| Minerals, geological media and natural composites | Couple multi-scale grain and roughness to composition and orientation. | Keep fine contrast weaker than differences between meaningful layers. |
+
+Do not cover an entire exhibit with untextured solid colors or simple gradients.
+Never invent damage or contamination for detail. Pure optical transmission,
+emissive indicators, field particles and external GLBs with authored PBR maps
+need no extra texture pass. The validator's **Anti-Flat-Plastic** warning checks
+for channel evidence across a module. Verify actual map use and exemptions
+visually, especially in hybrid scenes.
+
+## 5. Interface / Crevice / Contact AO
+
+At adjacent interfaces, inner folds, overlapping layers and support contacts,
+estimate the fraction of indirect light blocked by nearby geometry. Use a
+linear `aoMap`, procedural cavity attenuation or a soft contact shadow with a
+falloff matched to the gap. Keep exposed surfaces bright. Avoid painted black
+outlines, double attenuation and baked directional shadows. When surfaces
+separate, update or fade contact terms that no longer apply.
+
+## 6. Universal Custom GLSL Shader Patterns
 
 Use custom `ShaderMaterial` only where standard PBR cannot express the physics:
 - **Planar Mirror / Fluid Surface**: Oblique-clipped reflection or Schlick

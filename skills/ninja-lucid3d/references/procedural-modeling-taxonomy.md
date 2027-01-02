@@ -36,8 +36,7 @@ casing, housing, chamber, vessel, or enclosure MUST have **real wall thickness**
 - Construct custom lofted `BufferGeometry` across multiple spanwise or axial
   stations varying cross-section profile, camber, thickness ratio, and twist
   angle smoothly with continuous vertex normals.
-- Use `InstancedMesh` for repeating radial blades, ribs, fasteners, or structural
-  frames so dozens of crisp parts render in 1 draw call.
+- Use `InstancedMesh` to batch repeated geometry sharing the same material.
 - Anchor curved housings cleanly with matching concave/convex clearances when
   moving control surfaces or covers nest into a primary body.
 
@@ -46,12 +45,11 @@ casing, housing, chamber, vessel, or enclosure MUST have **real wall thickness**
   real physical hinge, slide, or rotation axes; verify boundary poses
   (`t = 0, 0.5, 1.0`) numerically in unit tests so mating parts stay seated and
   never float or clip through solid supports.
-- **Machined Flanges & Fasteners**: Pair structural joints with raised collars
-  and instanced fasteners using satin roughness (`0.42–0.50`) so small edges do
-  not spark into aliased white dots under HDR lighting.
-- **Flexible & Rigid Routing**: Build `TubeGeometry` along 3D `CatmullRomCurve3`
-  paths anchored directly into real manifold fittings, bosses, or ports (never
-  terminating blindly inside flat geometry).
+- **Interface detail** — Derive the profile of each junction from its actual
+  boundaries. Filter fine surface detail to keep moving highlights stable.
+- **Flexible and rigid routing** — Where a physical connection follows a path,
+  use `TubeGeometry` along a `CatmullRomCurve3` with endpoints constrained to
+  the correct interfaces throughout motion.
 
 ### C. Multi-Layer Planar & Micro/Nanoscale Stacks
 - Represent laminated, layered, or micro-fabricated architectures as genuine
